@@ -1,0 +1,4 @@
+interface:
+  display_name: IdentityTrace Microsoft 365 Investigator
+  short_description: Investigate Microsoft 365 account compromise
+  default_prompt: Use $identitytrace-m365-investigator to triage the supplied evidence and cite the records supporting each finding.

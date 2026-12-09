@@ -1,0 +1,71 @@
+{
+  "caseId": "06-business-email",
+  "synthetic": true,
+  "tenantId": "7a720b67-125e-4ea4-9af5-16f6bba9c001",
+  "subject": "sam@example.invalid",
+  "subjectObjectId": "b48c2c4c-219d-463a-ab08-faa842a2e001",
+  "incidentWindow": {
+    "start": "2026-01-15T14:00:00Z",
+    "stopExclusive": "2026-01-15T15:00:00Z"
+  },
+  "reportedTrigger": "Mailbox owner reported an unauthorized invoice reply and rule.",
+  "coverage": {
+    "EntraInteractive": "unavailable",
+    "PurviewAudit": "complete for specified mailbox operations during window",
+    "DefenderEmail": "only the two reported message records",
+    "MailItemsAccessed": "partial"
+  },
+  "events": [
+    {
+      "source": "PurviewAudit",
+      "recordId": "audit-51",
+      "timestamp": "2026-01-15T14:07:00Z",
+      "Operation": "New-InboxRule",
+      "ResultStatus": "Succeeded",
+      "UserId": "sam@example.invalid",
+      "MailboxOwnerUPN": "sam@example.invalid",
+      "action": "Forward invoice mail",
+      "forwardingDestination": "external@example.invalid"
+    },
+    {
+      "source": "PurviewAudit",
+      "recordId": "audit-52",
+      "timestamp": "2026-01-15T14:09:00Z",
+      "Operation": "MailItemsAccessed",
+      "MailboxOwnerUPN": "sam@example.invalid",
+      "MailAccessType": "Bind",
+      "itemInternetMessageIds": [
+        "<invoice-2@example.invalid>"
+      ]
+    },
+    {
+      "source": "DefenderEmail",
+      "recordId": "mail-51",
+      "timestamp": "2026-01-15T14:12:00Z",
+      "NetworkMessageId": "SIM-5102",
+      "InternetMessageId": "<unexpected-invoice-reply@example.invalid>",
+      "SenderFromAddress": "sam@example.invalid",
+      "RecipientEmailAddress": "supplier@example.invalid",
+      "DeliveryAction": "Delivered"
+    },
+    {
+      "source": "UserInterview",
+      "recordId": "usr-51",
+      "timestamp": "2026-01-15T14:23:00Z",
+      "statement": "The rule and invoice reply were unauthorized."
+    },
+    {
+      "source": "ConfigurationSnapshot",
+      "recordId": "snap-51",
+      "timestamp": "2026-01-15T14:30:00Z",
+      "mailbox": "sam@example.invalid",
+      "observation": "No approved delegates or forwarding configuration for this mailbox."
+    },
+    {
+      "source": "SupplierReport",
+      "recordId": "sup-51",
+      "timestamp": "2026-01-15T14:31:00Z",
+      "state": "Payment status unknown"
+    }
+  ]
+}

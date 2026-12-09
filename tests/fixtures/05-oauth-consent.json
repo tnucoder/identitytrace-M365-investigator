@@ -1,0 +1,46 @@
+{
+  "caseId": "05-oauth-consent",
+  "synthetic": true,
+  "tenantId": "7a720b67-125e-4ea4-9af5-16f6bba9c001",
+  "subject": "sam@example.invalid",
+  "subjectObjectId": "b48c2c4c-219d-463a-ab08-faa842a2e001",
+  "incidentWindow": {
+    "start": "2026-01-15T14:00:00Z",
+    "stopExclusive": "2026-01-15T15:00:00Z"
+  },
+  "reportedTrigger": "A new third-party app received mail permissions for a user.",
+  "coverage": {
+    "EntraAudit": "complete for application and window",
+    "GraphGrants": "snapshot at 14:20Z",
+    "MicrosoftGraphActivityLogs": "unavailable",
+    "PurviewAudit": "unavailable"
+  },
+  "events": [
+    {
+      "source": "EntraAudit",
+      "recordId": "audit-41",
+      "timestamp": "2026-01-15T14:08:00Z",
+      "ActivityDisplayName": "Consent to application",
+      "Result": "success",
+      "applicationName": "Quarterly Document Review",
+      "clientServicePrincipalObjectId": "35438988-d7d8-48ea-bafe-aadfd45bc004"
+    },
+    {
+      "source": "GraphGrants",
+      "recordId": "grant-41",
+      "timestamp": "2026-01-15T14:20:00Z",
+      "id": "sim-grant-41",
+      "consentType": "Principal",
+      "clientId": "35438988-d7d8-48ea-bafe-aadfd45bc004",
+      "principalId": "b48c2c4c-219d-463a-ab08-faa842a2e001",
+      "resourceId": "e4a4ed39-10eb-409d-a682-be76f78bb004",
+      "scope": "Mail.Read"
+    },
+    {
+      "source": "AppOwnerReview",
+      "recordId": "owner-41",
+      "timestamp": "2026-01-15T14:29:00Z",
+      "statement": "This application and grant were not approved."
+    }
+  ]
+}

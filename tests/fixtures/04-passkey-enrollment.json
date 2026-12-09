@@ -1,0 +1,58 @@
+{
+  "caseId": "04-passkey-enrollment",
+  "synthetic": true,
+  "tenantId": "7a720b67-125e-4ea4-9af5-16f6bba9c001",
+  "subject": "sam@example.invalid",
+  "subjectObjectId": "b48c2c4c-219d-463a-ab08-faa842a2e001",
+  "incidentWindow": {
+    "start": "2026-01-15T14:00:00Z",
+    "stopExclusive": "2026-01-15T15:00:00Z"
+  },
+  "reportedTrigger": "User reported a fake IT call offering to enroll a passkey.",
+  "coverage": {
+    "UserInterview": "confirmed report",
+    "EntraAudit": "complete for subject and window",
+    "AuthenticationMethods": "snapshot at 14:32Z",
+    "EntraInteractive": "unavailable"
+  },
+  "events": [
+    {
+      "source": "UserInterview",
+      "recordId": "usr-31",
+      "timestamp": "2026-01-15T14:04:00Z",
+      "statement": "I hung up. I did not approve a new factor."
+    },
+    {
+      "source": "EntraAudit",
+      "recordId": "audit-31",
+      "timestamp": "2026-01-15T14:10:00Z",
+      "ActivityDisplayName": "User registered security info",
+      "Result": "success",
+      "TargetResources": [
+        {
+          "id": "b48c2c4c-219d-463a-ab08-faa842a2e001",
+          "type": "User"
+        }
+      ],
+      "methodFamily": "FIDO2",
+      "correlationId": "sim-corr-31"
+    },
+    {
+      "source": "AuthenticationMethods",
+      "recordId": "snapshot-31",
+      "timestamp": "2026-01-15T14:32:00Z",
+      "userId": "b48c2c4c-219d-463a-ab08-faa842a2e001",
+      "methodTypes": [
+        "microsoftAuthenticatorAuthenticationMethod",
+        "fido2AuthenticationMethod"
+      ]
+    },
+    {
+      "source": "EnrollmentReview",
+      "recordId": "enroll-31",
+      "timestamp": "2026-01-15T14:39:00Z",
+      "result": "The new FIDO2 entry matches no approved enrollment.",
+      "observation": "Historical and current inventory identify the new factor, but no sign-in logs are available."
+    }
+  ]
+}

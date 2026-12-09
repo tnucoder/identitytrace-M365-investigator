@@ -1,0 +1,58 @@
+{
+  "caseId": "02-session-theft",
+  "synthetic": true,
+  "tenantId": "7a720b67-125e-4ea4-9af5-16f6bba9c001",
+  "subject": "sam@example.invalid",
+  "subjectObjectId": "b48c2c4c-219d-463a-ab08-faa842a2e001",
+  "incidentWindow": {
+    "start": "2026-01-15T14:00:00Z",
+    "stopExclusive": "2026-01-15T15:00:00Z"
+  },
+  "reportedTrigger": "SOC flagged a successful session linked to activity the user denies.",
+  "coverage": {
+    "EntraInteractive": "complete for subject and window",
+    "EntraNoninteractive": "partial",
+    "MicrosoftGraphActivityLogs": "complete for subject and window",
+    "Endpoint": "unavailable",
+    "PurviewAudit": "unavailable"
+  },
+  "events": [
+    {
+      "source": "EntraInteractive",
+      "recordId": "signin-11",
+      "timestamp": "2026-01-15T14:04:00Z",
+      "UserId": "b48c2c4c-219d-463a-ab08-faa842a2e001",
+      "UserPrincipalName": "sam@example.invalid",
+      "ResultType": "0",
+      "IPAddress": "192.0.2.17",
+      "SessionId": "sim-session-02",
+      "UniqueTokenIdentifier": "sim-uti-02",
+      "AuthenticationRequirement": "multiFactorAuthentication"
+    },
+    {
+      "source": "MicrosoftGraphActivityLogs",
+      "recordId": "graph-11",
+      "timestamp": "2026-01-15T14:17:00Z",
+      "UserId": "b48c2c4c-219d-463a-ab08-faa842a2e001",
+      "SessionId": "sim-session-02",
+      "SignInActivityId": "sim-uti-02",
+      "RequestMethod": "POST",
+      "RequestUri": "https://graph.microsoft.com/v1.0/me/mailFolders/inbox/messageRules",
+      "ResponseStatusCode": 201
+    },
+    {
+      "source": "UserInterview",
+      "recordId": "usr-11",
+      "timestamp": "2026-01-15T14:25:00Z",
+      "statement": "I recognize the original sign-in. I did not create the redirect rule."
+    },
+    {
+      "source": "ConfigurationSnapshot",
+      "recordId": "snap-11",
+      "timestamp": "2026-01-15T14:26:00Z",
+      "actor": "incident responder",
+      "mailbox": "sam@example.invalid",
+      "observation": "New external redirect rule confirmed; no approved workflow or delegates exist."
+    }
+  ]
+}

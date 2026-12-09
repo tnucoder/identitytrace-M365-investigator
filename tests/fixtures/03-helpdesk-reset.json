@@ -1,0 +1,79 @@
+{
+  "caseId": "03-helpdesk-reset",
+  "synthetic": true,
+  "tenantId": "7a720b67-125e-4ea4-9af5-16f6bba9c001",
+  "subject": "sam@example.invalid",
+  "subjectObjectId": "b48c2c4c-219d-463a-ab08-faa842a2e001",
+  "incidentWindow": {
+    "start": "2026-01-15T14:00:00Z",
+    "stopExclusive": "2026-01-15T15:00:00Z"
+  },
+  "reportedTrigger": "Help-desk technician flagged a remote reset after the user called IT independently.",
+  "coverage": {
+    "HelpDesk": "ticket and callback supplied",
+    "EntraAudit": "complete for object and window",
+    "EntraInteractive": "complete for object and window",
+    "PurviewAudit": "unavailable"
+  },
+  "events": [
+    {
+      "source": "HelpDesk",
+      "recordId": "ticket-21",
+      "timestamp": "2026-01-15T14:05:00Z",
+      "ticket": "SIM-H21",
+      "requestor": "caller claimed to be Sam",
+      "verification": "not completed",
+      "technician": "tech@example.invalid"
+    },
+    {
+      "source": "EntraAudit",
+      "recordId": "audit-21",
+      "timestamp": "2026-01-15T14:07:00Z",
+      "ActivityDisplayName": "Reset password",
+      "Result": "success",
+      "InitiatedBy": {
+        "user": {
+          "userPrincipalName": "tech@example.invalid"
+        }
+      },
+      "TargetResources": [
+        {
+          "id": "b48c2c4c-219d-463a-ab08-faa842a2e001"
+        }
+      ]
+    },
+    {
+      "source": "EntraInteractive",
+      "recordId": "signin-21",
+      "timestamp": "2026-01-15T14:12:00Z",
+      "UserId": "b48c2c4c-219d-463a-ab08-faa842a2e001",
+      "UserPrincipalName": "sam@example.invalid",
+      "ResultType": "0",
+      "IPAddress": "198.51.100.20"
+    },
+    {
+      "source": "UserInterview",
+      "recordId": "usr-21",
+      "timestamp": "2026-01-15T14:19:00Z",
+      "statement": "I did not request the reset or recognize the later sign-in."
+    },
+    {
+      "source": "EntraAudit",
+      "recordId": "audit-22",
+      "timestamp": "2026-01-15T14:24:00Z",
+      "ActivityDisplayName": "Revoke all refresh tokens",
+      "Result": "success",
+      "InitiatedBy": {
+        "user": {
+          "userPrincipalName": "responder@example.invalid"
+        }
+      },
+      "TargetResources": [
+        {
+          "id": "b48c2c4c-219d-463a-ab08-faa842a2e001"
+        }
+      ]
+    }
+  ],
+  "afterActionCoverage": "No workload records were supplied after the revocation."
+}

@@ -1,0 +1,53 @@
+{
+  "caseId": "07-approved-device-code",
+  "synthetic": true,
+  "tenantId": "7a720b67-125e-4ea4-9af5-16f6bba9c001",
+  "subject": "sam@example.invalid",
+  "subjectObjectId": "b48c2c4c-219d-463a-ab08-faa842a2e001",
+  "incidentWindow": {
+    "start": "2026-01-15T14:00:00Z",
+    "stopExclusive": "2026-01-15T15:00:00Z"
+  },
+  "reportedTrigger": "Analyst wanted to confirm if observed device-code use was expected.",
+  "coverage": {
+    "EntraInteractive": "complete for subject and window",
+    "EntraNoninteractive": "complete for subject and window",
+    "Endpoint": "complete for named workstation and window",
+    "PurviewAudit": "not supplied"
+  },
+  "events": [
+    {
+      "source": "ChangeRecord",
+      "recordId": "chg-61",
+      "timestamp": "2026-01-15T14:02:00Z",
+      "owner": "IT onboarding",
+      "approval": "CHG-SIM-0061",
+      "activity": "Approved command-line enrollment at 14:08Z for the user's managed workstation."
+    },
+    {
+      "source": "EntraInteractive",
+      "recordId": "signin-61",
+      "timestamp": "2026-01-15T14:08:00Z",
+      "UserId": "b48c2c4c-219d-463a-ab08-faa842a2e001",
+      "UserPrincipalName": "sam@example.invalid",
+      "AuthenticationProtocol": "deviceCode",
+      "ResultType": "0",
+      "SessionId": "sim-session-61",
+      "AppDisplayName": "Approved onboarding client",
+      "IPAddress": "192.0.2.61"
+    },
+    {
+      "source": "Endpoint",
+      "recordId": "edr-61",
+      "timestamp": "2026-01-15T14:08:00Z",
+      "device": "managed-lab-61",
+      "activity": "Approved enrollment client opened by user on managed workstation."
+    },
+    {
+      "source": "UserInterview",
+      "recordId": "usr-61",
+      "timestamp": "2026-01-15T14:26:00Z",
+      "statement": "Confirmed this enrollment. I recognize the device, app and time."
+    }
+  ]
+}
